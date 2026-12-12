@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203055-2E44-ErdosSauerUniformHypergraphCliqueDecomposition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 2$, does every $r$-uniform hypergraph on $n$ vertices admit an edge partition into at most $\\operatorname{ex}_r(n;K_{r+1}^r)$ copies of $K_r^r$ and $K_{r+1}^r$ in total?",
+          "title": "The Erdős–Sauer conjecture on edge-disjoint clique decompositions of uniform hypergraphs",
+          "value": "A proof would give a uniform bound for partitioning the edges of any uniform hypergraph into single edges and complete hypergraphs on one additional vertex. A counterexample would exhibit a hypergraph whose every such partition exceeds its Turán bound. The formulation allows comparison to that bound without computing its value."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 2$，能否将任意有 $n$ 个顶点的 $r$-均匀超图的边集划分成若干个 $K_r^r$ 或 $K_{r+1}^r$ 的副本，使两类副本的总数至多为 $\\operatorname{ex}_r(n;K_{r+1}^r)$？",
+          "title": "均匀超图边不交团分解的 Erdős–Sauer 猜想",
+          "value": "证明将为任意均匀超图按单边与多一个顶点的完全超图分解提供统一上界。反例将给出一张超图，使其每一种此类分解的块数都超过相应的 Turán 数。该表述可以在未知 Turán 数确切值时进行比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Norbert Sauer"
+        ],
+        "locator": "Printed p. 16, PDF p. 14, paragraph beginning “Let now” and containing “Sauer and I conjectured”. The forcing threshold is defined on printed p. 3.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Norbert Sauer proposed the general conjecture. Erdős, Goodman and Pósa proved the ordinary graph case in 1966. The July 2026 wave 7i report proved a bounded vertex-count regime. Rafik Zeraoulia gave a written proof for three-uniform hypergraphs on at most nine vertices. Ying Chen formalized the ordinary graph case and the case where the vertex count exceeds the uniformity by at most two.",
+        "revision": "36aa9042bc81485f6a7e6fe031a6116409b2fc37",
+        "sha256": "8392e96ef33ef296593e48343fdf941fbcd39eef5ca289584c4beb8d958382d1"
+      },
+      "state": "preparing",
+      "target_digest": "1c5f9eefcc5dd7c7cfa3dadec77c16cc9936164cd1e0f4f099a484abb08556b4"
+    }
+  }
 }
