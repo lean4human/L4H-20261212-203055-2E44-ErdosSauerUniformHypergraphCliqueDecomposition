@@ -32,8 +32,8 @@
         "locator": "Printed p. 16, PDF p. 14, paragraph beginning “Let now” and containing “Sauer and I conjectured”. The forcing threshold is defined on printed p. 3.",
         "path": "README.md",
         "prior_credit": "Paul Erdős and Norbert Sauer proposed the general conjecture. Erdős, Goodman and Pósa proved the ordinary graph case in 1966. The July 2026 wave 7i report proved a bounded vertex-count regime. Rafik Zeraoulia gave a written proof for three-uniform hypergraphs on at most nine vertices. Ying Chen formalized the ordinary graph case and the case where the vertex count exceeds the uniformity by at most two.",
-        "revision": "36aa9042bc81485f6a7e6fe031a6116409b2fc37",
-        "sha256": "8392e96ef33ef296593e48343fdf941fbcd39eef5ca289584c4beb8d958382d1"
+        "revision": "2d9ce92c22ffcf961bc535eec912089b590e0878",
+        "sha256": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3"
       },
       "state": "preparing",
       "target_digest": "1c5f9eefcc5dd7c7cfa3dadec77c16cc9936164cd1e0f4f099a484abb08556b4"
