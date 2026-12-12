@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 2$, does every $r$-uniform hypergraph on $n$ vertices",
+      "id": "uniformity-and-vertex-count",
+      "lean_fragment": "∀ r : ℕ, 2 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set has finite size $n$. Each edge is an $r$-element subset, and the edge set has no repetitions.",
+      "id": "simple-uniform-edge-family",
+      "lean_fragment": "(H : Finset (Finset (Fin n))),\n    (∀ e ∈ H, e.card = r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete $r$-uniform hypergraph $K_t^r$ has all $r$-element subsets of its $t$ vertices as edges. Thus a copy of $K_r^r$ is a single edge, and a copy of $K_{r+1}^r$ consists of all $r+1$ edges on its $r+1$ vertices.",
+      "id": "allowed-complete-blocks",
+      "lean_fragment": "∃ D : Finset (Finset (Fin n)),\n      ((∀ S ∈ D, S.card = r ∨ S.card = r + 1) ∧\n        H = D.biUnion (fun S => S.powersetCard r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge of the given hypergraph must belong to exactly one copy.",
+      "id": "edge-coverage",
+      "lean_fragment": "H = D.biUnion (fun S => S.powersetCard r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The copies in the partition may share vertices. Each edge of the given hypergraph must belong to exactly one copy.",
+      "id": "edge-disjointness",
+      "lean_fragment": "(D : Set (Finset (Fin n))).Pairwise (fun S T =>\n          Disjoint (S.powersetCard r) (T.powersetCard r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\operatorname{ex}_r(n;K_{r+1}^r)$ is the maximum number of edges in an $r$-uniform hypergraph on $n$ vertices containing no copy of $K_{r+1}^r$.",
+      "id": "forbidden-clique-family",
+      "lean_fragment": "let allEdges := (Finset.univ : Finset (Fin n)).powersetCard r\n    let cliqueFree := allEdges.powerset.filter (fun F =>\n      ¬ ∃ S : Finset (Fin n), S.card = r + 1 ∧ S.powersetCard r ⊆ F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit an edge partition into at most $\\operatorname{ex}_r(n;K_{r+1}^r)$ copies of $K_r^r$ and $K_{r+1}^r$ in total?",
+      "id": "total-number-of-blocks",
+      "lean_fragment": "D.card ≤ cliqueFree.sup Finset.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d9ce92c22ffcf961bc535eec912089b590e0878",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the two allowed block sizes, requires each edge to occur in exactly one block, and expresses the bound directly as a finite maximum. It gives a comparison even at orders where the extremal number has no known exact value. A proof would establish the sharp uniform bound. A counterexample would give a hypergraph whose every allowed partition uses more blocks than that bound.",
+      "credit": "Paul Erdős and Norbert Sauer posed the conjecture. Erdős, Goodman and Pósa proved it for ordinary graphs. The July 2026 working report proved the bound when the vertex count is at most the edge size plus three and separately reported an exhaustive check for triple systems on seven vertices. Rafik Zeraoulia gave an analytic proof for triple systems through nine vertices. Ying Chen formalized the ordinary graph case and the case in which the vertex count is at most the edge size plus two.",
+      "motivation": "A complete block on one more vertex than the size of an edge replaces several single-edge blocks. A hypergraph that contains no such block needs one block per edge. The largest edge count of such a hypergraph therefore sets the natural worst-case bound.",
+      "statement": "For every integer $r\\ge 2$, does every $r$-uniform hypergraph on $n$ vertices admit an edge partition into at most $\\operatorname{ex}_r(n;K_{r+1}^r)$ copies of $K_r^r$ and $K_{r+1}^r$ in total?",
+      "title": "The Erdős–Sauer conjecture on edge-disjoint clique decompositions of uniform hypergraphs"
+    },
+    "zh": {
+      "contribution": "形式化陈述规定了两种分块，要求每条边恰好出现一次，并用有限集合上的最大值直接表达上界。即使极值数的确切值未知，仍可表述这一比较。证明将确立一般情形的最优统一上界。反例会给出一张超图，它的每种允许的分割都要使用超过上界的块数。",
+      "credit": "Paul Erdős 和 Norbert Sauer 提出了猜想。Erdős、Goodman 和 Pósa 证明了普通图情形。二〇二六年七月的工作报告证明了顶点数至多为每条边的顶点数加三时的情形，并另行报告了对七顶点三均匀超图的穷举验证。Rafik Zeraoulia 给出了三均匀超图在九顶点以内的解析证明。Ying Chen 形式化了普通图情形，以及顶点数至多为每条边的顶点数加二时的情形。",
+      "motivation": "把顶点数比单条边多一个的完全超图作为一块，可以替代若干个单边块。没有这种完全超图的超图只能逐边分块，因此这类超图的最大边数给出了自然的最坏情形上界。",
+      "statement": "对每个整数 $r\\ge 2$，能否将任意有 $n$ 个顶点的 $r$-均匀超图的边集划分成若干个 $K_r^r$ 或 $K_{r+1}^r$ 的副本，使两类副本的总数至多为 $\\operatorname{ex}_r(n;K_{r+1}^r)$？",
+      "title": "均匀超图边不交团分解的 Erdős–Sauer 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203055-2E44-ErdosSauerUniformHypergraphCliqueDecomposition",
+  "review_scope": {
+    "boundary_cases": "For n smaller than r, H and D are empty and the bound is zero. At n equal to r, the only possible nonempty H is the single full edge. At n equal to r plus one, the bound is r and the full hypergraph forms one block. For any r and n, the empty input uses the empty partition.",
+    "correspondence": {
+      "conclusion": "A proposed partition consists of supports of size r or r plus one. Their edge families have union H and are pairwise disjoint. The combined number of blocks is at most the finite extremal number for that forbidden clique.",
+      "correspondence": "The quantified premise unfolds upstream IsUniform. The witness condition unfolds IsCompleteHypergraphDecomposition. The filtered powerset and its cardinality supremum unfold cliqueExtremalNumber at clique order r plus one.",
+      "definitions": "An r-uniform hypergraph is a simple family of r-subsets. A clique on a support contains all of its r-subsets. The forbidden clique has r plus one vertices. The finite maximum of the avoiding edge counts equals the original forcing threshold minus one.",
+      "hypotheses": "The order n is arbitrary and finite. The uniformity r is at least two. Each edge of H has exactly r vertices.",
+      "reviewer": "site-review-Gwb-XHqorxwmM14Pi-lhyQq8j3H1v_Ew2MneH4wfAXw",
+      "scope": "The target retains all uniformities and finite orders. The graph case and the finite-vertex and formalized regimes in the literature establish special cases of the same assertion.",
+      "source_statement": "Erdős's 1976 paper states the joint conjecture with Sauer on printed page 16, following the forcing-threshold convention on printed pages 3 and 4. Erdős restates it in Section IV, item 3 of the 1981 survey, on page 8 of the Rényi copy."
+    },
+    "dependencies": "The target imports Mathlib and uses natural numbers, Fin, finite sets, their powersets and unions, pairwise disjointness, and a finite supremum. Classical decidability supports the filter. The Formal Conjectures declaration at commit 9bc65daced6ad17f08f3fada894af359ce75c38b supplies the fixed upstream comparison.",
+    "domains": "The numbers r and n are natural and only r is bounded below by two. Fin n supplies the ambient vertices. H, each avoiding candidate F, and the decomposition D are finite families of finite subsets of that ambient set.",
+    "nonvacuity": "The empty avoiding family makes the finite maximum well defined. Every edge family admits a partition into single edges. The complete hypergraph on r plus one vertices shows why that partition need not meet the claimed bound.",
+    "preparer": "site-publication-2d9ce92c22ffcf961bc535eec912089b590e0878",
+    "reviewer": "site-review-Gwb-XHqorxwmM14Pi-lhyQq8j3H1v_Ew2MneH4wfAXw",
+    "source_sha256": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3",
+    "target_digest": "1c5f9eefcc5dd7c7cfa3dadec77c16cc9936164cd1e0f4f099a484abb08556b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Norbert Sauer"
+    ],
+    "locator": "Printed p. 16, PDF p. 14, paragraph beginning “Let now” and containing “Sauer and I conjectured”. The forcing threshold is defined on printed p. 3.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Norbert Sauer proposed the general conjecture. Erdős, Goodman and Pósa proved the ordinary graph case in 1966. The July 2026 wave 7i report proved a bounded vertex-count regime. Rafik Zeraoulia gave a written proof for three-uniform hypergraphs on at most nine vertices. Ying Chen formalized the ordinary graph case and the case where the vertex count exceeds the uniformity by at most two.",
+    "revision": "2d9ce92c22ffcf961bc535eec912089b590e0878",
+    "sha256": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3"
+  },
+  "source_digest": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3",
+  "sources": {
+    "README.md": {
+      "sha256": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),\n    (∀ e ∈ H, e.card = r) →\n    let allEdges := (Finset.univ : Finset (Fin n)).powersetCard r\n    let cliqueFree := allEdges.powerset.filter (fun F =>\n      ¬ ∃ S : Finset (Fin n), S.card = r + 1 ∧ S.powersetCard r ⊆ F)\n    ∃ D : Finset (Finset (Fin n)),\n      ((∀ S ∈ D, S.card = r ∨ S.card = r + 1) ∧\n        H = D.biUnion (fun S => S.powersetCard r) ∧\n        (D : Set (Finset (Fin n))).Pairwise (fun S T =>\n          Disjoint (S.powersetCard r) (T.powersetCard r))) ∧\n      D.card ≤ cliqueFree.sup Finset.card\n",
+    "state": "preparing",
+    "target_digest": "1c5f9eefcc5dd7c7cfa3dadec77c16cc9936164cd1e0f4f099a484abb08556b4"
+  },
+  "target_id": "proposition"
+}

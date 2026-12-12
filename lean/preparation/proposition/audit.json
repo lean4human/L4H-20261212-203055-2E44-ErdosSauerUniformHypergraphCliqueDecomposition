@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers include r equal to two, n equal to zero, and n smaller than r.",
+      "clause": "uniformity-and-vertex-count",
+      "conclusion": "Every H satisfying the uniformity premise receives its own decomposition witness.",
+      "definitions": "Fin n labels the vertices of any n-element set and includes every isolated vertex.",
+      "dependencies": "A bijection between an n-element vertex set and Fin n preserves cardinalities, containment, and disjointness of edge families.",
+      "hypotheses": "The lower bound on r is the only numerical assumption on the two parameters.",
+      "nonvacuity": "Taking n equal to r permits a hypergraph with one edge. Taking n equal to r plus one permits a complete hypergraph with r plus one edges.",
+      "quantifiers": "The target quantifies over every natural r with r at least two, every natural n, and every edge family H on Fin n.",
+      "scope_and_credit": "Erdős and Sauer proposed the assertion for all uniformities in Erdős's 1976 paper. The 1981 survey restates it in Section IV, item 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is smaller than r, uniformity forces H to be empty. When n equals r, H is either empty or the singleton containing the full vertex set.",
+      "clause": "simple-uniform-edge-family",
+      "conclusion": "The partition applies to the entire edge family supplied by the universal quantifier.",
+      "definitions": "Each inner finset is a subset of the ground vertices. The outer finset stores each subset at most once.",
+      "dependencies": "The premise is the expansion of Finset.IsUniform in the fixed Formal Conjectures dependency.",
+      "hypotheses": "Every edge has exactly r vertices. All finite simple r-uniform edge families on these vertices meet the premise.",
+      "nonvacuity": "The empty family is always admissible. For n at least r, each r-set by itself gives an admissible nonempty family.",
+      "quantifiers": "The premise checks every member e of the chosen edge family H.",
+      "scope_and_credit": "The 1976 notation includes the number of edges of the given graph. Lean covers every attainable edge count because H is arbitrary and determines that count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A support of size r plus one is possible only when n is at least r plus one. A support of size r is possible already at n equal to r.",
+      "clause": "allowed-complete-blocks",
+      "conclusion": "A support of size r supplies a single edge. A support of size r plus one supplies the r plus one edges obtained by deleting one vertex in turn.",
+      "definitions": "The r-element subsets of S are exactly the edges of the complete r-uniform hypergraph on S.",
+      "dependencies": "Cardinality and powersetCard supply the entire clique on a support, with completeness relative to the fixed uniformity r.",
+      "hypotheses": "Each permitted size is at least two because r is at least two.",
+      "nonvacuity": "For the complete hypergraph on r plus one vertices, the full vertex set is an allowable one-block witness.",
+      "quantifiers": "The target chooses one family D of vertex supports and checks the permitted sizes for every member S.",
+      "scope_and_credit": "Both Erdős sources allow precisely the two support sizes used here. The original graph theorem uses the corresponding single edges and triangles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For empty H the empty family gives the required union. Every allowed block has at least one edge, so an empty H admits only the empty witness.",
+      "clause": "edge-coverage",
+      "conclusion": "Equality provides coverage of every input edge and requires every edge supplied by a block to be in H. Pairwise disjointness supplies uniqueness.",
+      "definitions": "The union is an edge family on the same labeled ground set as H.",
+      "dependencies": "Finset.biUnion collects the edge sets of the chosen blocks. Equality of the two finsets compares their members.",
+      "hypotheses": "The equality is required for the same witness that satisfies the support sizes, pairwise disjointness, and count bound.",
+      "nonvacuity": "A one-edge H is covered by the block supported on that edge.",
+      "quantifiers": "The union ranges over every support in D and includes every r-element subset of each support.",
+      "scope_and_credit": "The 1981 restatement explicitly requires that the given hypergraph be the union of the selected cliques.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition holds for zero or one block. Two distinct large supports sharing exactly r vertices fail it because their intersection is a common edge.",
+      "clause": "edge-disjointness",
+      "conclusion": "Every edge of H occurs in exactly one block. The supports of two distinct blocks may intersect in fewer than r vertices.",
+      "definitions": "Disjoint compares the two edge families. A shared edge would be an r-element subset of both supports.",
+      "dependencies": "Pairwise applies the stated predicate only to distinct members. A repeated support would repeat its nonempty edge family, so a valid partition can be represented by a finset of supports.",
+      "hypotheses": "The coverage equation makes each permitted support a clique contained in H.",
+      "nonvacuity": "At uniformity two, two triangles meeting in one vertex satisfy the disjointness condition.",
+      "quantifiers": "Set.Pairwise checks every pair of distinct supports S and T belonging to D.",
+      "scope_and_credit": "The 1976 statement requires edge-disjoint blocks. The 1981 wording specifies that two blocks cannot share a copy of the single-edge clique.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n at most r every candidate passes the filter. At n equal to r plus one only the full edge family fails it.",
+      "clause": "forbidden-clique-family",
+      "conclusion": "The selected family consists exactly of the hypergraphs over which the Turán number is maximized.",
+      "definitions": "The r-subsets of the full vertex set give all possible edges. A support with its entire r-shadow contained in F witnesses occurrence of the forbidden complete hypergraph.",
+      "dependencies": "The fixed upstream ContainsCompleteHypergraph predicate has the same existential witness and subset condition. Classical decidability supplies the filter on finitely many candidates.",
+      "hypotheses": "Every candidate F is a subset of allEdges and is therefore simple and r-uniform. The admissibility filter applies to F independently of H.",
+      "nonvacuity": "The empty candidate always passes because an r-plus-one-element support has a nonempty r-shadow.",
+      "quantifiers": "The powerset enumerates every r-uniform candidate F on the same n vertices. The filter rejects a candidate whenever there exists an r-plus-one-element support with all its r-edges in F.",
+      "scope_and_credit": "The forbidden graph in both original sources is complete on r plus one vertices at uniformity r.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is zero when n is smaller than r, one when n equals r, and r when n equals r plus one. For r equal to two, the bound is the floor of n squared divided by four.",
+      "clause": "total-number-of-blocks",
+      "conclusion": "The total of single-edge blocks and larger blocks is at most the Turán number. A clique-free graph achieving the Turán number shows that the bound would be sharp.",
+      "definitions": "D.card counts every block once, of either allowed size. The supremum of the finite nonempty family of natural edge counts is its maximum.",
+      "dependencies": "The fixed upstream extremalNumber also takes the finite supremum of Finset.card over its filtered powerset. A least forcing edge count is exactly one above the largest avoiding count, by deletion of edges from an avoiding family.",
+      "hypotheses": "The bound uses the same n and r as the input. The candidates in the supremum exclude the specified clique.",
+      "nonvacuity": "On r plus one vertices the complete hypergraph has r plus one edges. Its singleton-only partition exceeds the bound r, while one large block satisfies it.",
+      "quantifiers": "The comparison is part of the existence claim for a single decomposition D for each admissible r, n, and H.",
+      "scope_and_credit": "Erdős, Goodman and Pósa proved the ordinary graph case in 1966, in Theorem 4. Removing isolated vertices covers the theorem's stated restriction because the bound is nondecreasing in the vertex count. The July 2026 wave 7i report derives the packing identity and proves the bound for every r at least two when n is at most r plus three. It separately reports an exhaustive check for r equal to three and n equal to seven. Zeraoulia's version 1.1 proves the triple-system case through nine vertices in Theorem 1.1. Its Proposition 3.2 and Corollary 3.3 also cover maximum tetrahedron packings of size at most three and edge counts at most twelve above the relevant Turán number. Palomar records Ying Chen's checked Lean theorems for all ordinary graphs and for n at most r plus two. The unrestricted conjecture remains open in the reviewed sources.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10a0a0a54a8ba9adc03865811739e7142f26ac070a92ab355d240220338bfcd5",
+  "repository": "lean4human/L4H-20261212-203055-2E44-ErdosSauerUniformHypergraphCliqueDecomposition",
+  "reviewer_operation": "site-review-Gwb-XHqorxwmM14Pi-lhyQq8j3H1v_Ew2MneH4wfAXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1976 statement and the 1981 restatement quantify over uniform hypergraphs of any finite order. The earlier edge-count parameter is determined by the input edge family. Both texts require an edge partition into single edges and complete r-uniform hypergraphs on r plus one vertices. The forcing threshold minus one equals the largest avoiding edge count because deleting edges preserves avoidance. When the forbidden clique cannot fit, the full edge family avoids it and the next edge count is the vacuous forcing threshold. In the target, the support-size test selects the two allowed blocks, the edge union supplies coverage, and pairwise disjointness supplies uniqueness. The finite supremum takes the largest edge count among the avoiding families on the same n vertices. The final inequality counts the blocks of both kinds together. These clauses account for the complete conjecture stated in the frozen manuscript and its two historical sources.",
+  "source_digest": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3",
+  "target_id": "proposition"
+}

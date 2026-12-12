@@ -24,6 +24,30 @@
           "value": "证明将为任意均匀超图按单边与多一个顶点的完全超图分解提供统一上界。反例将给出一张超图，使其每一种此类分解的块数都超过相应的 Turán 数。该表述可以在未知 Turán 数确切值时进行比较。"
         }
       },
+      "review": {
+        "boundary_cases": "For n smaller than r, H and D are empty and the bound is zero. At n equal to r, the only possible nonempty H is the single full edge. At n equal to r plus one, the bound is r and the full hypergraph forms one block. For any r and n, the empty input uses the empty partition.",
+        "correspondence": {
+          "conclusion": "A proposed partition consists of supports of size r or r plus one. Their edge families have union H and are pairwise disjoint. The combined number of blocks is at most the finite extremal number for that forbidden clique.",
+          "correspondence": "The quantified premise unfolds upstream IsUniform. The witness condition unfolds IsCompleteHypergraphDecomposition. The filtered powerset and its cardinality supremum unfold cliqueExtremalNumber at clique order r plus one.",
+          "definitions": "An r-uniform hypergraph is a simple family of r-subsets. A clique on a support contains all of its r-subsets. The forbidden clique has r plus one vertices. The finite maximum of the avoiding edge counts equals the original forcing threshold minus one.",
+          "hypotheses": "The order n is arbitrary and finite. The uniformity r is at least two. Each edge of H has exactly r vertices.",
+          "reviewer": "site-review-Gwb-XHqorxwmM14Pi-lhyQq8j3H1v_Ew2MneH4wfAXw",
+          "scope": "The target retains all uniformities and finite orders. The graph case and the finite-vertex and formalized regimes in the literature establish special cases of the same assertion.",
+          "source_statement": "Erdős's 1976 paper states the joint conjecture with Sauer on printed page 16, following the forcing-threshold convention on printed pages 3 and 4. Erdős restates it in Section IV, item 3 of the 1981 survey, on page 8 of the Rényi copy."
+        },
+        "dependencies": "The target imports Mathlib and uses natural numbers, Fin, finite sets, their powersets and unions, pairwise disjointness, and a finite supremum. Classical decidability supports the filter. The Formal Conjectures declaration at commit 9bc65daced6ad17f08f3fada894af359ce75c38b supplies the fixed upstream comparison.",
+        "domains": "The numbers r and n are natural and only r is bounded below by two. Fin n supplies the ambient vertices. H, each avoiding candidate F, and the decomposition D are finite families of finite subsets of that ambient set.",
+        "evidence": {
+          "audit_sha256": "24647fb6f7bf0b90280a393a61c15cf6420fd7477963c85fb882f3fd6c002204",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10a0a0a54a8ba9adc03865811739e7142f26ac070a92ab355d240220338bfcd5"
+        },
+        "nonvacuity": "The empty avoiding family makes the finite maximum well defined. Every edge family admits a partition into single edges. The complete hypergraph on r plus one vertices shows why that partition need not meet the claimed bound.",
+        "preparer": "site-publication-2d9ce92c22ffcf961bc535eec912089b590e0878",
+        "reviewer": "site-review-Gwb-XHqorxwmM14Pi-lhyQq8j3H1v_Ew2MneH4wfAXw",
+        "source_sha256": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3",
+        "target_digest": "1c5f9eefcc5dd7c7cfa3dadec77c16cc9936164cd1e0f4f099a484abb08556b4"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "2d9ce92c22ffcf961bc535eec912089b590e0878",
         "sha256": "91f7d1797cc682180ea93f49ca60b1c6164aea1d1d5920f32ed86410241392a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c5f9eefcc5dd7c7cfa3dadec77c16cc9936164cd1e0f4f099a484abb08556b4"
     }
   }
